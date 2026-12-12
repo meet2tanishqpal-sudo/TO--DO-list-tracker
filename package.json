@@ -1,0 +1,11 @@
+{
+  "name": "moneta-expense-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "node --check src/app.js && node --check src/expenseStore.js",
+    "test": "node --test"
+  }
+}

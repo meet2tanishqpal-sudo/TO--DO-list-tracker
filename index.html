@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8f5" />
+    <meta name="description" content="A calm, clear place to keep track of your spending." />
+    <title>Moneta — your money, in focus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/src/app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#overview" aria-label="Moneta home"><span class="brand-mark">m</span><span>moneta<span class="brand-dot">.</span></span></a>
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <a class="nav-item active" href="#overview"><span class="nav-icon">▦</span> Overview</a>
+          <a class="nav-item" href="#transactions"><span class="nav-icon">↕</span> Transactions</a>
+          <a class="nav-item" href="#insights"><span class="nav-icon">◷</span> Monthly insights</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="tip-card"><div class="tip-icon">✦</div><p class="tip-title">A little adds up.</p><p class="tip-copy">Small check-ins make a big difference. You’re doing great.</p><div class="tip-dots"><span></span><span></span><span></span></div></div>
+          <div class="profile"><div class="avatar">Y</div><div><div class="profile-name">Your space</div><div class="profile-sub">Personal account</div></div><span class="profile-more">···</span></div>
+        </div>
+      </aside>
+      <main class="main-content" id="overview">
+        <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div><div class="topbar-actions"><label class="currency-wrap"><span class="sr-only">Display currency</span><select id="currency-select" aria-label="Display currency"><option value="INR">INR ₹</option><option value="USD">USD $</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option></select></label><button class="icon-button" id="export-button" title="Export expenses as CSV" aria-label="Export expenses as CSV">↥</button><button class="avatar small-avatar" aria-label="Your account">Y</button></div></header>
+        <section class="welcome-row"><div><div class="eyebrow"><span class="live-dot"></span> YOUR FINANCES, AT A GLANCE</div><h1>Good things are<br class="mobile-break" /> in <span id="month-heading">December</span> <span class="wave">✳</span></h1><p class="welcome-copy">A clearer picture of where your money goes.</p></div><button class="primary-button" id="add-expense-button"><span>＋</span> Add expense</button></section>
+        <section class="overview-grid" aria-label="Spending overview">
+          <article class="card total-card"><div class="card-heading"><span class="card-label">TOTAL SPENT THIS MONTH</span><span class="card-menu">•••</span></div><div class="total-amount" id="month-total">₹0</div><div class="total-note"><span class="note-icon">↗</span><span id="expense-count-label">Your spending, all in one place</span></div><div class="sparkline" aria-hidden="true"><svg viewBox="0 0 440 66" preserveAspectRatio="none"><path class="spark-fill" d="M0 54 C24 47 32 58 51 43 S82 27 97 42 S126 22 143 34 S170 49 191 27 S217 43 235 35 S262 15 281 29 S304 37 325 16 S350 32 366 20 S395 24 414 9 S430 15 440 3 V66 H0Z"/><path class="spark-line" d="M0 54 C24 47 32 58 51 43 S82 27 97 42 S126 22 143 34 S170 49 191 27 S217 43 235 35 S262 15 281 29 S304 37 325 16 S350 32 366 20 S395 24 414 9 S430 15 440 3"/></svg></div><div class="spark-labels"><span>DEC 01</span><span>DEC 08</span><span>DEC 15</span><span>DEC 22</span><span>DEC 31</span></div></article>
+          <article class="card budget-card"><div class="card-heading"><span class="card-label">MONTHLY BUDGET</span><button class="text-button" id="edit-budget-button">Edit budget <span>↗</span></button></div><div class="budget-amount"><strong id="budget-remaining">₹0</strong><span>left to spend</span></div><div class="budget-track"><div class="budget-fill" id="budget-fill"></div></div><div class="budget-meta"><span id="budget-spent-copy">₹0 spent</span><span id="budget-total-copy">of ₹0</span></div><div class="budget-foot"><span class="budget-spark">✦</span><span id="budget-message">Set a monthly budget to stay on track.</span></div></article>
+        </section>
+        <section class="lower-grid">
+          <article class="card transactions-card" id="transactions"><div class="section-head"><div><div class="section-title">Recent transactions</div><div class="section-sub" id="transaction-subtitle">Your latest spending, all together.</div></div><div class="transaction-tools"><select id="category-filter" aria-label="Filter by category"><option value="all">All categories</option></select><button class="more-button" id="view-all-button">View all <span>→</span></button></div></div><div class="transaction-list" id="transaction-list" aria-live="polite"></div></article>
+          <article class="card insights-card" id="insights"><div class="section-head"><div><div class="section-title">Monthly overview</div><div class="section-sub">Your spending over time</div></div><button class="select-month" id="month-control" aria-label="Show previous month">‹ <span id="chart-month-label">Dec 2026</span> <span class="month-next">›</span></button></div><div class="chart-total"><strong id="chart-total">₹0</strong><span>spent this month</span></div><div class="chart-area"><div class="chart-y-labels" id="chart-y-labels"><span>₹0</span><span>₹0</span><span>₹0</span><span>₹0</span></div><div class="bar-chart" id="bar-chart" role="img" aria-label="Monthly spending by week"></div></div><div class="chart-x-labels"><span>WEEK 1</span><span>WEEK 2</span><span>WEEK 3</span><span>WEEK 4</span></div><div class="chart-legend"><span class="legend-dot"></span> Monthly spending</div></article>
+        </section>
+        <footer>Made for mindful money moments <span>✳</span></footer>
+      </main>
+    </div>
+    <dialog id="expense-dialog" class="modal"><form id="expense-form"><div class="modal-head"><div><div class="modal-kicker">NEW TRANSACTION</div><h2>Add an expense</h2></div><button type="button" class="close-button" data-close aria-label="Close dialog">×</button></div><label class="field-label" for="expense-name">What did you spend on?</label><input id="expense-name" name="name" placeholder="e.g. Coffee with Sam" maxlength="60" required /><div class="field-row"><div><label class="field-label" for="expense-amount">Amount</label><div class="amount-input"><span id="form-currency">₹</span><input id="expense-amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required /></div></div><div><label class="field-label" for="expense-category">Category</label><select id="expense-category" name="category"></select></div></div><label class="field-label" for="expense-date">Date</label><input id="expense-date" name="date" type="date" required /><button class="primary-button submit-button" type="submit">Save expense <span>→</span></button></form></dialog>
+    <dialog id="budget-dialog" class="modal"><form id="budget-form"><div class="modal-head"><div><div class="modal-kicker">YOUR MONTHLY PLAN</div><h2>Set a budget</h2></div><button type="button" class="close-button" data-close aria-label="Close dialog">×</button></div><p class="modal-copy">Choose a monthly spending limit that feels right for you.</p><label class="field-label" for="budget-input">Monthly budget</label><div class="amount-input"><span id="budget-form-currency">₹</span><input id="budget-input" type="number" min="1" step="1" placeholder="0" required /></div><button class="primary-button submit-button" type="submit">Save budget <span>→</span></button></form></dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
